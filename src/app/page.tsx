@@ -153,6 +153,12 @@ export default function LandingPage() {
           </p>
         </div>
       </section>
+
+      <p className="px-4 py-8 text-center">
+        <Link href="/acidia" className="inline-flex items-center min-h-[44px] font-medium underline underline-offset-4">
+          Acídia: quando rezar parece não adiantar
+        </Link>
+      </p>
     </main>
   );
 }
