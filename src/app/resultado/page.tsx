@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { LOGISMOI, LOGISMOI_IDS, type LogismoiId } from "@/data/logismoi";
-import { CTA, CTA_CONVERSA, CTA_GRUPO } from "@/app/config";
+import { CTA, CTA_CONVERSA, CTA_DIRECAO, CTA_GRUPO } from "@/app/config";
 
 interface ResultadoPageProps {
   searchParams: Promise<{ dominant?: string }>;
@@ -73,6 +73,24 @@ export default async function ResultadoPage({ searchParams }: ResultadoPageProps
           className="inline-flex items-center min-h-[44px] px-5 py-2.5 rounded-lg border-2 border-[var(--ochre)] text-[var(--foreground)] font-medium hover:bg-[var(--ochre)]/10 transition-colors text-sm"
         >
           {CTA_GRUPO.label}
+        </Link>
+      </section>
+
+      {/* Direção diária */}
+      <section className="mb-8 p-4 rounded-xl border border-[var(--sand)] bg-[var(--sand)]/20">
+        <p className="text-sm font-semibold text-[var(--foreground)] mb-1">
+          Quer continuar?
+        </p>
+        <p className="text-sm text-[var(--brown)] mb-3">
+          Eu mando um áudio curto por dia no seu WhatsApp, com uma história dos Padres do Deserto e uma pergunta para você levar. São dez dias.
+        </p>
+        <Link
+          href={CTA_DIRECAO.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center min-h-[44px] px-5 py-2.5 rounded-lg border-2 border-[var(--ochre)] text-[var(--foreground)] font-medium hover:bg-[var(--ochre)]/10 transition-colors text-sm"
+        >
+          {CTA_DIRECAO.label}
         </Link>
       </section>
 

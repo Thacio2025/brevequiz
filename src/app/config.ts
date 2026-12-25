@@ -18,3 +18,9 @@ export const CTA_GRUPO = {
   label: "Receber a oração da manhã",
   url: "https://schola-convite.netlify.app/",
 };
+
+/** Direção diária: dez dias de áudio no WhatsApp. */
+export const CTA_DIRECAO = {
+  label: "Conhecer a Direção diária",
+  url: "https://www.thaciosiqueira.com.br/direcao-diaria/?de=quiz",
+};
