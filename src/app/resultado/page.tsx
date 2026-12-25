@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { LOGISMOI, LOGISMOI_IDS, type LogismoiId } from "@/data/logismoi";
-import { CTA, CTA_CONVERSA, FORM_EMAIL_NAME, FORM_EMAIL_LABEL } from "@/app/config";
+import { CTA, CTA_CONVERSA, CTA_GRUPO } from "@/app/config";
 
 interface ResultadoPageProps {
   searchParams: Promise<{ dominant?: string }>;
@@ -43,32 +43,37 @@ export default async function ResultadoPage({ searchParams }: ResultadoPageProps
         </div>
       </div>
 
-      {/* Captura de email — Netlify Forms: POST para /__forms.html (form estático em public/__forms.html) */}
-      <section className="mb-10">
-        <form
-            name={FORM_EMAIL_NAME}
-            method="POST"
-            action="/__forms.html"
-            className="space-y-3"
-          >
-            <input type="hidden" name="form-name" value={FORM_EMAIL_NAME} />
-            <input
-              type="email"
-              name="email"
-              required
-              placeholder="Seu melhor email"
-              className="w-full px-4 py-3 min-h-[44px] rounded-lg border-2 border-[var(--sand)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--brown-light)] focus:outline-none focus:ring-2 focus:ring-[var(--ochre)] focus:border-transparent text-base"
-            />
-            <button
-              type="submit"
-              className="w-full px-6 py-3 min-h-[48px] rounded-lg bg-[var(--ochre)] text-[var(--brown)] font-semibold hover:bg-[var(--ochre-hover)] transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--ochre)] focus:ring-offset-2"
-            >
-              {FORM_EMAIL_LABEL}
-            </button>
-          </form>
-        <p className="text-xs text-[var(--brown)] mt-2 text-center">
-          Ebook com a sabedoria dos Padres do Deserto para a sua jornada interior.
+      {/* Próximo passo: exame completo */}
+      <section className="mb-10 text-center">
+        <p className="text-[var(--brown)] mb-4 leading-relaxed">
+          Este quiz é curto e mostra só o pensamento que mais apareceu. O Diagnóstico Espiritual tem 96 afirmações e olha os oito. O resultado completo custa R$ 47.
         </p>
+        <Link
+          href={CTA.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block w-full px-6 py-4 rounded-lg bg-[var(--ochre)] text-[var(--foreground)] font-semibold hover:bg-[var(--ochre-hover)] transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--ochre)] focus:ring-offset-2 text-center"
+        >
+          {CTA.label}
+        </Link>
+      </section>
+
+      {/* Grupo grátis */}
+      <section className="mb-8 p-4 rounded-xl border border-[var(--sand)] bg-[var(--sand)]/20">
+        <p className="text-sm font-semibold text-[var(--foreground)] mb-1">
+          Quer rezar todo dia?
+        </p>
+        <p className="text-sm text-[var(--brown)] mb-3">
+          O grupo grátis da Schola no WhatsApp manda a oração da manhã às 5h. É silencioso: ninguém escreve nele.
+        </p>
+        <Link
+          href={CTA_GRUPO.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center min-h-[44px] px-5 py-2.5 rounded-lg border-2 border-[var(--ochre)] text-[var(--foreground)] font-medium hover:bg-[var(--ochre)]/10 transition-colors text-sm"
+        >
+          {CTA_GRUPO.label}
+        </Link>
       </section>
 
       {/* Teaser mentoria */}
@@ -77,28 +82,19 @@ export default async function ResultadoPage({ searchParams }: ResultadoPageProps
           Quer aprofundar com acompanhamento?
         </p>
         <p className="text-sm text-[var(--brown)] mb-3">
-          Uma conversa pode ajudar a levar esse diagnóstico para a vida prática.
+          Na sessão, o Thácio conversa com você sobre o que apareceu aqui.
         </p>
         <Link
           href={CTA_CONVERSA.url}
-          target={CTA_CONVERSA.openInNewTab ? "_blank" : undefined}
-          rel={CTA_CONVERSA.openInNewTab ? "noopener noreferrer" : undefined}
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-block px-5 py-2.5 rounded-lg border-2 border-[var(--ochre)] text-[var(--ochre)] font-medium hover:bg-[var(--ochre)]/10 transition-colors text-sm"
         >
           {CTA_CONVERSA.label}
         </Link>
       </section>
 
-      {/* CTAs principais */}
-      <div className="mt-auto space-y-4 w-full max-w-sm mx-auto">
-        <Link
-          href={CTA.url}
-          target={CTA.openInNewTab ? "_blank" : undefined}
-          rel={CTA.openInNewTab ? "noopener noreferrer" : undefined}
-          className="block w-full px-6 py-4 rounded-lg bg-[var(--ochre)] text-[var(--brown)] font-semibold hover:bg-[var(--ochre-hover)] transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--ochre)] focus:ring-offset-2 text-center"
-        >
-          {CTA.label}
-        </Link>
+      <div className="mt-auto w-full max-w-sm mx-auto">
         <Link
           href="/"
           className="block text-center text-sm text-[var(--brown)] hover:text-[var(--foreground)]"

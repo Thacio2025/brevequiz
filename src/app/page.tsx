@@ -114,8 +114,8 @@ export default function LandingPage() {
             <div className="flex gap-4">
               <span className="text-2xl sm:text-3xl font-bold text-[var(--ochre)] shrink-0" aria-hidden>03</span>
               <div>
-                <h3 className="font-bold text-base sm:text-lg text-[var(--foreground)]">Baixe o ebook gratuito</h3>
-                <p className="text-[var(--brown)] text-sm mt-1">Aprofunde-se na sabedoria dos Padres do Deserto.</p>
+                <h3 className="font-bold text-base sm:text-lg text-[var(--foreground)]">Escolha o próximo passo</h3>
+                <p className="text-[var(--brown)] text-sm mt-1">Faça o exame completo ou receba a oração da manhã no grupo grátis.</p>
               </div>
             </div>
           </div>
@@ -127,7 +127,7 @@ export default function LandingPage() {
             >
               Fazer o quiz gratuito
             </Link>
-            <p className="text-xs text-[var(--brown)] mt-2 sm:mt-3">Gratuito • 15 perguntas • Resultado imediato + ebook</p>
+            <p className="text-xs text-[var(--brown)] mt-2 sm:mt-3">Gratuito • 15 perguntas • Resultado imediato</p>
           </div>
         </div>
       </section>
@@ -140,7 +140,7 @@ export default function LandingPage() {
             <span className="text-[var(--ochre)]">Encontre a vitória.</span>
           </h2>
           <p className="text-[var(--sand)] text-sm sm:text-base">
-            Faça o quiz agora e receba gratuitamente o ebook com a sabedoria dos Padres do Deserto para a sua jornada interior.
+            São 15 perguntas. No fim, você vê o pensamento que mais apareceu e o que os Padres do Deserto aconselham contra ele.
           </p>
           <Link
             href="/quiz"
@@ -149,7 +149,7 @@ export default function LandingPage() {
             Fazer o quiz gratuito
           </Link>
           <p className="text-xs text-[var(--sand)]/80">
-            Gratuito • 15 perguntas • Resultado imediato + ebook
+            Gratuito • 15 perguntas • Resultado imediato
           </p>
         </div>
       </section>

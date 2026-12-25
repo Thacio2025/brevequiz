@@ -1,28 +1,20 @@
 /**
- * Configuração do CTA (call to action) na tela de resultado.
- * Altere aqui ou use variáveis de ambiente para não precisar mexer no código.
+ * Botões da tela de resultado. Para mudar um destino, altere só aqui.
  */
+/** Passo principal: exame completo, de 96 afirmações. */
 export const CTA = {
-  /** Texto do botão principal */
-  label: process.env.NEXT_PUBLIC_CTA_LABEL ?? "Quero entender isso a fundo",
-  /** URL de destino (ex.: exame completo, landing, etc.) */
-  url: process.env.NEXT_PUBLIC_CTA_URL ?? "https://exemplo.com/exame-completo",
-  /** Se true, abre em nova aba */
-  openInNewTab: process.env.NEXT_PUBLIC_CTA_NEW_TAB !== "false",
+  label: "Fazer o Diagnóstico Espiritual",
+  url: "https://www.diagnosticoespiritual.com.br/",
 };
 
-/** Opção alternativa: "Quero uma conversa" → WhatsApp ou calendário */
+/** Sessão online com o Thácio. */
 export const CTA_CONVERSA = {
-  label: process.env.NEXT_PUBLIC_CTA_CONVERSA_LABEL ?? "Quero uma conversa",
-  url:
-    process.env.NEXT_PUBLIC_CTA_CONVERSA_URL ??
-    "https://wa.me/5511999999999",
-  openInNewTab: true,
+  label: "Conhecer a sessão online",
+  url: "https://www.thaciosiqueira.com.br/terapia/",
 };
 
-/** Formulário de captura de email (Netlify Forms): name do form */
-export const FORM_EMAIL_NAME = "ebook-lead";
-
-/** Texto do botão do formulário de ebook */
-export const FORM_EMAIL_LABEL =
-  process.env.NEXT_PUBLIC_FORM_EMAIL_LABEL ?? "Receber o ebook gratuito";
+/** Grupo grátis: oração da manhã, todo dia às 5h. */
+export const CTA_GRUPO = {
+  label: "Receber a oração da manhã",
+  url: "https://schola-convite.netlify.app/",
+};
