@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Crimson_Pro } from "next/font/google";
 import "./globals.css";
+import { Contador } from "@/components/Contador";
 
 const crimson = Crimson_Pro({
   subsets: ["latin"],
@@ -28,6 +29,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={crimson.variable}>
       <body className="antialiased min-h-screen font-serif">
+        <Contador />
         {children}
       </body>
     </html>

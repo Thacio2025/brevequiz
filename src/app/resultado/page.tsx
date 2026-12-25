@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { LOGISMOI, LOGISMOI_IDS, type LogismoiId } from "@/data/logismoi";
+import { ContaFim } from "@/components/Contador";
 import { CTA, CTA_CONVERSA, CTA_DIRECAO, CTA_GRUPO } from "@/app/config";
 
 interface ResultadoPageProps {
@@ -42,6 +43,8 @@ export default async function ResultadoPage({ searchParams }: ResultadoPageProps
           </p>
         </div>
       </div>
+
+      <ContaFim />
 
       {/* Próximo passo: exame completo */}
       <section className="mb-10 text-center">
